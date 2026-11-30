@@ -13,7 +13,7 @@
 #'   \item Hover a bin to see its range, its count, its share of the total and
 #'     the share of the observations below its upper edge; with \code{group},
 #'     the tooltip lists every group.
-#'   \item The buttons at the top right change the number of bins (− / +),
+#'   \item The buttons at the top right change the number of bins (- / +),
 #'     switch between counts and percentages and, with \code{group}, between
 #'     stacked and overlaid bars.
 #'   \item Drag across the bars to select a range: the summary then describes

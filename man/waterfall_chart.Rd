@@ -41,7 +41,7 @@ waterfall_chart(
 increases, negative for decreases).}
 
 \item{measure}{Optional. The name of a column that classifies each row as
-\code{"relative"} (default — a delta added to the running total) or
+\code{"relative"} (default - a delta added to the running total) or
 \code{"total"} (a bar spanning from zero to the current running total,
 used for subtotals and the final total).}
 

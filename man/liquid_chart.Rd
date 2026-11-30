@@ -76,11 +76,11 @@ An animated SVG liquid fill gauge.
 A liquid fill gauge represents a single value as a circle filled with an
 animated liquid up to the corresponding level. The fill rises smoothly on
 load, two wave layers give the water a natural depth, and the label text
-changes color at the water surface — appearing in \code{text_color} above
+changes color at the water surface - appearing in \code{text_color} above
 the water and in \code{wave_text_color} below it.
 }
 \examples{
-# Basic usage — 55\% fill
+# Basic usage - 55\% fill
 liquid_chart(value = 0.55)
 
 # Custom color and label

@@ -56,7 +56,7 @@
 #'   value_color = "steelblue"
 #' )
 #'
-#' # Server response time (lower is better — ranges go poor → good left to right)
+#' # Server response time (lower is better - ranges go poor -> good left to right)
 #' bullet_chart(
 #'   value       = 320,
 #'   target      = 250,

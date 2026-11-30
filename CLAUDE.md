@@ -42,3 +42,17 @@ pkgdown::build_site()
 ## Naming conventions
 
 Function names and argument names use `snake_case` (e.g. `bar_chart`, `pulse_grid`, `title_font_size`, `x_title`, `bg_col`): every word is separated by an underscore, including lower-case names such as `x_ticks` or `h_lines`. The keys of the `options` list passed to the JS stay camelCase (`options = list(titleFontSize = title_font_size)`). The corresponding JS files use lowercase with no separators (e.g. `barchart.js`, `pulsegrid.js`). Some older R source files still use camelCase filenames — new files should use snake_case for the R file.
+
+## Documentation must be ASCII-only
+
+CRAN builds a PDF manual from `man/*.Rd` with pdfLaTeX, which fails on characters like `−` (U+2212), `→` or `°` ("LaTeX Error: Unicode character ... not set up for use with LaTeX"). In roxygen comments (`#'`) use plain ASCII only: `-` instead of `−`/`—`, `->` instead of `→`. If an example needs a non-ASCII string, write it as an R escape (`" \u00b0C"`), which roxygen keeps intact.
+
+Before a CRAN submission:
+
+```bash
+grep -rnP '[^\x00-\x7F]' R/ man/                 # must print nothing
+```
+
+```r
+devtools::check(manual = TRUE)  # devtools::check() skips the PDF manual by default
+```

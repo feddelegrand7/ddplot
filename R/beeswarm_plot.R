@@ -65,7 +65,7 @@
 #' @examples
 #' library(ggplot2) # for the mpg dataset
 #'
-#' # Single swarm — distribution of highway fuel economy
+#' # Single swarm - distribution of highway fuel economy
 #' beeswarm_plot(
 #'   data = mpg,
 #'   x    = "hwy",
@@ -74,7 +74,7 @@
 #'   title  = "Distribution of hwy"
 #' )
 #'
-#' # Grouped swarm — hwy by vehicle class
+#' # Grouped swarm - hwy by vehicle class
 #' beeswarm_plot(
 #'   data  = mpg,
 #'   x     = "hwy",

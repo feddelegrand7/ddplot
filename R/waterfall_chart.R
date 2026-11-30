@@ -16,7 +16,7 @@
 #' @param y The name of the column containing the delta values (positive for
 #' increases, negative for decreases).
 #' @param measure Optional. The name of a column that classifies each row as
-#' \code{"relative"} (default — a delta added to the running total) or
+#' \code{"relative"} (default - a delta added to the running total) or
 #' \code{"total"} (a bar spanning from zero to the current running total,
 #' used for subtotals and the final total).
 #' @param positive_color Fill color for bars representing an increase.

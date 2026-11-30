@@ -4,7 +4,7 @@
 #' A dumbbell chart (also called a connected dot plot) displays two values per
 #' category as dots connected by a horizontal line. It is ideal for showing
 #' the change or gap between two groups, time points, or conditions across
-#' multiple categories — a clean alternative to grouped bar charts favoured
+#' multiple categories - a clean alternative to grouped bar charts favoured
 #' by outlets such as the New York Times and The Economist.
 #'
 #' @param data The data frame containing the variables to consider.

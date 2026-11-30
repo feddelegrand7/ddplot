@@ -63,7 +63,7 @@
 #' }))
 #' area_band(
 #'   temps, x = "date", y_lower = "low", y_upper = "high", y = "mean",
-#'   group = "city", value_format = ".1f", value_suffix = " °C",
+#'   group = "city", value_format = ".1f", value_suffix = " \u00b0C",
 #'   title = "Daily temperatures", subtitle = "Mean, with the daily minimum and maximum"
 #' )
 #'
