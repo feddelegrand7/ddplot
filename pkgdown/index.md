@@ -90,7 +90,7 @@
 <a class="dd-family" href="articles/composition.html"><img src="gallery/treemap_chart.png" alt="" loading="lazy"><div><h3>Part-to-whole and hierarchies <span>8</span></h3><p>pie, treemap, waffle, sunburst, mosaic, rose, parliament, circle packing</p></div></a>
 <a class="dd-family" href="articles/races.html"><img src="gallery/bubble_race.png" alt="" loading="lazy"><div><h3>Race charts <span>6</span></h3><p>bar, line, bubble, radial, treemap and donut races</p></div></a>
 <a class="dd-family" href="articles/kpis.html"><img src="gallery/gauge_chart.png" alt="" loading="lazy"><div><h3>KPIs and monitoring <span>5</span></h3><p>gauge, bullet, liquid fill, pulse grid, funnel</p></div></a>
-<a class="dd-family" href="articles/playful.html"><img src="gallery/flower.png" alt="" loading="lazy"><div><h3>Playful indicators <span>8</span></h3><p>heart, glass, plant, hair, nose, muscle, flame, flower</p></div></a>
+<a class="dd-family" href="articles/playful.html"><img src="gallery/flower.png" alt="" loading="lazy"><div><h3>Playful indicators <span>9</span></h3><p>heart, glass, plant, hair, nose, muscle, flame, flower, flag</p></div></a>
 </div>
 ```
 

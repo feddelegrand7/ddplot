@@ -1,3 +1,9 @@
+# ddplot (development version)
+
+### New charts:
+- New `create_flag()`: the flag of a country, given by its name (case, accents and common alternatives such as "usa" or "ivory coast" are accepted) or its ISO alpha-2 or alpha-3 code. The flag waves in the wind with light and shade on its folds (`wave`, `wave_strength`, `wave_speed`), unfurls when it comes into view (`animate`), and can hang on a flagpole that it is raised up (`pole`, `pole_color`), have a border, rounded corners and a shadow, and a caption that defaults to the name of the country. Hovering the flag strengthens the wind and clicking it sends a gust; in Shiny, `input$<id>_clicked` returns the country and its codes. The flags of 196 countries are available (the members of the United Nations, the Holy See, Palestine, Kosovo and Taiwan); the flag of Israel is not available. Detailed coats of arms are simplified.
+- New `flag_countries()`: the countries whose flags `create_flag()` can draw, with their ISO codes.
+
 # ddplot 1.0.0
 
 ### Breaking changes:

@@ -38,7 +38,7 @@ GUIDES = {
     "races": ["bar_chart_race", "line_race", "bubble_race", "radial_bar_race",
               "treemap_race", "donut_race"],
     "kpis": ["gauge_chart", "bullet_chart", "liquid_chart", "pulse_grid", "funnel_chart"],
-    "playful": ["heart_fill", "glass_fill", "plant_growth", "hair_growth", "nose_growth", "muscle_growth", "flame", "flower"],
+    "playful": ["heart_fill", "glass_fill", "plant_growth", "hair_growth", "nose_growth", "muscle_growth", "flame", "flower", "create_flag"],
 }
 
 # Charts that start empty and animate on click.
@@ -49,7 +49,7 @@ INDEX = {"flame": 1, "scatter_plot": 2, "bar_chart": 3, "horz_bar_chart": 1, "lo
 # Charts that need longer to settle.
 WAIT = {"bar_chart_race": 6000, "line_race": 6000, "bubble_race": 6000,
         "radial_bar_race": 6000, "treemap_race": 6000, "donut_race": 6000, "liquid_chart": 3500, "beeswarm_plot": 3500,
-        "heart_fill": 2500, "glass_fill": 2500, "plant_growth": 3000, "hair_growth": 3200, "nose_growth": 3200, "muscle_growth": 3200, "flame": 2000, "flower": 2000,
+        "heart_fill": 2500, "glass_fill": 2500, "plant_growth": 3000, "hair_growth": 3200, "nose_growth": 3200, "muscle_growth": 3200, "flame": 2000, "flower": 2000, "create_flag": 2200,
         "parliament_chart": 2500, "network_graph": 4000, "sankey_diagram": 2500, "circle_packing": 2000,
         "gantt_chart": 2000, "funnel_chart": 2000, "likert_chart": 1500, "density_plot": 1500, "box_plot": 1500}
 

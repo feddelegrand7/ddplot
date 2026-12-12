@@ -1,6 +1,6 @@
 ---
 title: "Playful indicators"
-description: "Hearts, glasses, plants, hair, noses, muscles, flames and flowers."
+description: "Hearts, glasses, plants, hair, noses, muscles, flames, flowers and flags."
 ---
 
 ```{r setup, include = FALSE}
@@ -24,6 +24,7 @@ Every indicator reacts to the mouse, and the heart, the glass, the plant, the ha
 | [`muscle_growth()`](#muscle_growth) | You show strength or progress as a sailor's biceps growing from flat to giant |
 | [`flame()`](#flame) | You show an intensity, such as an error count, as a flame |
 | [`flower()`](#flower) | You want a blooming flower, or a small flower chart of a few values |
+| [`create_flag()`](#create_flag) | You show the flag of a country, waving in the wind or still |
 
 :::
 
@@ -229,4 +230,28 @@ flower(
   value_suffix = " / 10",
   title_text = "Player profile"
 )
+```
+
+## `create_flag()` {#create_flag}
+
+`create_flag()` draws the flag of a country from its name or its ISO code. The flag waves gently in the wind, with light and shade on its folds, and unfurls when it scrolls into view. Hover it and the wind picks up; click it for a gust. In Shiny, clicks arrive in `input$<id>_clicked` with the country and its codes.
+
+The flags of 196 countries are available: the members of the United Nations, the Holy See, Palestine, Kosovo and Taiwan. The flag of Israel is not available. `flag_countries()` lists the countries and their codes. Simple emblems are drawn faithfully, while detailed coats of arms are simplified.
+
+```{r}
+create_flag("algeria")
+```
+
+```{r}
+create_flag("BR", pole = TRUE, wave_strength = 1.5)
+```
+
+With `wave = FALSE` the flag is still. `border_color`, `corner_radius` and `flag_width` change its look and size.
+
+```{r}
+create_flag("Japan", wave = FALSE, border_color = "#ccc", corner_radius = 6, flag_width = 320)
+```
+
+```{r}
+head(flag_countries())
 ```

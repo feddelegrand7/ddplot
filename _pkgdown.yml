@@ -163,6 +163,8 @@ reference:
   - muscle_growth
   - flame
   - flower
+  - create_flag
+  - flag_countries
 
 footer:
   structure:
