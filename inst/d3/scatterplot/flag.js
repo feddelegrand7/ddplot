@@ -1,5 +1,6 @@
-// create_flag() -- the flag of a country, still or waving in the wind.
-// Uses playkit.js and flagdata.js (prepended by R/create_flag.R).
+// create_flag() and create_bundesland_flag() -- a flag, still or waving in the wind.
+// Uses playkit.js and flagdata.js, and bundeslandflags.js for the German Laender
+// (prepended by flag_widget() in R/create_flag.R).
 
 const o = options || {};
 const W = width, H = height;
@@ -324,6 +325,6 @@ function flRender() {
     .on("click", () => {
       gust.set(2.4, 150);
       ddplotTrack(d3.timeout(() => gust.set(hovering ? 1.8 : 1, 700), 250));
-      send("clicked", { country: o.name || null, iso2: o.iso2 || null, iso3: o.iso3 || null });
+      send("clicked", o.clicked || null);
     });
 }

@@ -278,9 +278,19 @@ flag_lookup <- function(country_name) {
     stop("The flag of Israel is not available in ddplot.", call. = FALSE)
   }
   tab <- flag_table()
+  found <- flag_match(key, tab)
+  if (!is.null(found$row)) return(tab[found$row, ])
+  stop("Unknown country \"", country_name, "\".", found$hint,
+       " See flag_countries() for the list of countries.", call. = FALSE)
+}
+
+# Match a key against the "keys" of a table of flags: the row it belongs to or,
+# failing that, a hint with the closest names.
+# @noRd
+flag_match <- function(key, tab) {
   keys <- attr(tab, "keys")
   row <- which(vapply(keys, function(k) key %in% k, logical(1)))
-  if (length(row) == 1) return(tab[row, ])
+  if (length(row) == 1) return(list(row = row))
 
   all_keys <- unlist(keys)
   owner <- rep(seq_along(keys), lengths(keys))
@@ -289,8 +299,7 @@ flag_lookup <- function(country_name) {
   hint <- if (length(near) > 0) {
     paste0(" Did you mean ", paste0("\"", flag_first(tab$name[near], 3), "\"", collapse = ", "), "?")
   } else ""
-  stop("Unknown country \"", country_name, "\".", hint,
-       " See flag_countries() for the list of countries.", call. = FALSE)
+  list(row = NULL, hint = hint)
 }
 
 # @noRd
@@ -393,6 +402,41 @@ create_flag <- function(
     stop("'country_name' is missing: give a country, such as create_flag(\"algeria\")", call. = FALSE)
   }
   country <- flag_lookup(country_name)
+  flag_widget(
+    scripts = "flagdata.js",
+    code = tolower(country$iso2),
+    name = country$name,
+    clicked = list(country = country$name, iso2 = country$iso2, iso3 = country$iso3),
+    flag_width = flag_width,
+    wave = wave,
+    wave_strength = wave_strength,
+    wave_speed = wave_speed,
+    pole = pole,
+    pole_color = pole_color,
+    border_color = border_color,
+    border_width = border_width,
+    corner_radius = corner_radius,
+    shadow = shadow,
+    show_title = show_title,
+    title_text = title_text,
+    title_color = title_color,
+    title_font_size = title_font_size,
+    font = font,
+    animate = animate,
+    bg_col = bg_col,
+    width = width,
+    height = height
+  )
+}
+
+# The widget behind create_flag() and create_bundesland_flag(). `scripts` are
+# the files that define the drawing `code`, `name` is the default caption and
+# `clicked` is what Shiny receives when the flag is clicked.
+# @noRd
+flag_widget <- function(scripts, code, name, clicked, flag_width, wave, wave_strength,
+                        wave_speed, pole, pole_color, border_color, border_width,
+                        corner_radius, shadow, show_title, title_text, title_color,
+                        title_font_size, font, animate, bg_col, width, height) {
   font <- play_font(font)
   flag_number <- function(x, name, min = 0) {
     if (!is.numeric(x) || length(x) != 1 || is.na(x) || x < min) {
@@ -404,18 +448,17 @@ create_flag <- function(
   if (!is.null(title_text) && (!is.character(title_text) || length(title_text) != 1)) {
     stop("'title_text' must be a single string", call. = FALSE)
   }
-  title <- if (!show_title) NULL else if (is.null(title_text)) country$name else title_text
+  title <- if (!show_title) NULL else if (is.null(title_text)) name else title_text
 
   r2d3::r2d3(
     data = NULL,
-    script = ddplot_script(c("playkit.js", "flagdata.js", "flag.js")),
+    script = ddplot_script(c("playkit.js", scripts, "flag.js")),
     width = width,
     height = height,
     options = list(
-      code = tolower(country$iso2),
-      name = country$name,
-      iso2 = country$iso2,
-      iso3 = country$iso3,
+      code = code,
+      name = name,
+      clicked = clicked,
       flagWidth = play_size(flag_width, "flag_width"),
       wave = play_flag(wave, "wave"),
       waveStrength = flag_number(wave_strength, "wave_strength"),

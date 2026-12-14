@@ -25,6 +25,7 @@ Every indicator reacts to the mouse, and the heart, the glass, the plant, the ha
 | [`flame()`](#flame) | You show an intensity, such as an error count, as a flame |
 | [`flower()`](#flower) | You want a blooming flower, or a small flower chart of a few values |
 | [`create_flag()`](#create_flag) | You show the flag of a country, waving in the wind or still |
+| [`create_bundesland_flag()`](#create_bundesland_flag) | You show the flag of a German state, waving in the wind or still |
 
 :::
 
@@ -254,4 +255,22 @@ create_flag("Japan", wave = FALSE, border_color = "#ccc", corner_radius = 6, fla
 
 ```{r}
 head(flag_countries())
+```
+
+## `create_bundesland_flag()` {#create_bundesland_flag}
+
+`create_bundesland_flag()` draws the flag of a German state (Bundesland) with the same motion, interactions and arguments as `create_flag()`. Give the name of the state in German or in English, a common short form such as `"NRW"`, or its ISO 3166-2 code (`"DE-HH"` or `"HH"`). In Shiny, clicks arrive in `input$<id>_clicked` with the state, its English name and its code.
+
+The flags of the 16 states are the ones for general use (Landesflagge), not those reserved for the authorities (Landesdienstflagge), so the coat of arms or an emblem only appears where the Landesflagge carries one. `flag_bundeslaender()` lists the states and their codes.
+
+```{r}
+create_bundesland_flag("Hamburg")
+```
+
+```{r}
+create_bundesland_flag("Niedersachsen", pole = TRUE)
+```
+
+```{r}
+flag_bundeslaender()
 ```

@@ -1,6 +1,5 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://feddelegrand7.github.io/ddplot/404.html</loc></url>
-<url><loc>https://feddelegrand7.github.io/ddplot/CLAUDE.html</loc></url>
 <url><loc>https://feddelegrand7.github.io/ddplot/CODE_OF_CONDUCT.html</loc></url>
 <url><loc>https://feddelegrand7.github.io/ddplot/LICENSE.html</loc></url>
 <url><loc>https://feddelegrand7.github.io/ddplot/articles/Start.html</loc></url>
@@ -32,9 +31,13 @@
 <url><loc>https://feddelegrand7.github.io/ddplot/reference/candlestick_chart.html</loc></url>
 <url><loc>https://feddelegrand7.github.io/ddplot/reference/chord_diagram.html</loc></url>
 <url><loc>https://feddelegrand7.github.io/ddplot/reference/circle_packing.html</loc></url>
+<url><loc>https://feddelegrand7.github.io/ddplot/reference/create_bundesland_flag.html</loc></url>
+<url><loc>https://feddelegrand7.github.io/ddplot/reference/create_flag.html</loc></url>
 <url><loc>https://feddelegrand7.github.io/ddplot/reference/density_plot.html</loc></url>
 <url><loc>https://feddelegrand7.github.io/ddplot/reference/donut_race.html</loc></url>
 <url><loc>https://feddelegrand7.github.io/ddplot/reference/dumbbell_chart.html</loc></url>
+<url><loc>https://feddelegrand7.github.io/ddplot/reference/flag_bundeslaender.html</loc></url>
+<url><loc>https://feddelegrand7.github.io/ddplot/reference/flag_countries.html</loc></url>
 <url><loc>https://feddelegrand7.github.io/ddplot/reference/flame.html</loc></url>
 <url><loc>https://feddelegrand7.github.io/ddplot/reference/flower.html</loc></url>
 <url><loc>https://feddelegrand7.github.io/ddplot/reference/funnel_chart.html</loc></url>
