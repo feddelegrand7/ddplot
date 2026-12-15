@@ -20,7 +20,7 @@ categories <- list(
        desc = "Scatter plots, hexbins, heatmaps, chords, Sankey diagrams and networks.",
        intro = "Charts for the relationship between two numeric variables, for two-way tables, and for flows and networks between categories."),
   list(id = "composition", title = "Part-to-whole and hierarchies",
-       desc = "Pies, treemaps, waffles, sunbursts, mosaics, circle packing and more.",
+       desc = "Pies, treemaps, waffles, crowds of people, sunbursts, mosaics, circle packing and more.",
        intro = "Charts that split a whole into its parts, flat or nested."),
   list(id = "races", title = "Race charts",
        desc = "Bar, line, bubble, radial, treemap and donut races.",
@@ -71,6 +71,7 @@ network_graph|relationships|Network graph|You show who is connected to whom, and
 pie_chart|composition|Pie and donut chart|You split a whole into a few parts|interactive,shiny
 treemap_chart|composition|Treemap|You split a whole into many parts, optionally nested|interactive
 waffle_chart|composition|Waffle chart|You show shares as a grid of 100 squares|interactive
+crowd_chart|composition|Crowd chart|You show people, one figure each, and regroup them by category|animated,interactive,shiny
 sunburst_chart|composition|Sunburst chart|You explore a hierarchy with several levels|interactive
 mosaic_chart|composition|Mosaic chart|You show how two categorical variables combine|interactive
 rose_chart|composition|Rose chart|You show a cyclical breakdown, such as months, Nightingale-style|interactive

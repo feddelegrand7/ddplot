@@ -1,6 +1,6 @@
 ---
 title: "Part-to-whole and hierarchies"
-description: "Pies, treemaps, waffles, sunbursts, mosaics, circle packing and more."
+description: "Pies, treemaps, waffles, crowds of people, sunbursts, mosaics, circle packing and more."
 ---
 
 ```{r setup, include = FALSE}
@@ -19,6 +19,7 @@ Charts that split a whole into its parts, flat or nested.
 | [`pie_chart()`](#pie_chart) | You split a whole into a few parts |
 | [`treemap_chart()`](#treemap_chart) | You split a whole into many parts, optionally nested |
 | [`waffle_chart()`](#waffle_chart) | You show shares as a grid of 100 squares |
+| [`crowd_chart()`](#crowd_chart) | You show people, one figure each, and regroup them by category |
 | [`sunburst_chart()`](#sunburst_chart) | You explore a hierarchy with several levels |
 | [`mosaic_chart()`](#mosaic_chart) | You show how two categorical variables combine |
 | [`rose_chart()`](#rose_chart) | You show a cyclical breakdown, such as months, Nightingale-style |
@@ -177,6 +178,69 @@ waffle_chart(
   rows      = 10,
   cols      = 20,
   title     = "World population by continent, 2007"
+)
+```
+
+## `crowd_chart()` {#crowd_chart}
+
+`crowd_chart()` draws one little figure per row of the data, so a table of people becomes a crowd. The buttons at the top regroup the crowd by one of several columns, and the figures walk to their new group while the counts tick up. Each group stacks its figures into a column, so the groups also read as the bars of a bar chart, but every bar is made of people. When the chart comes into view, the whole crowd gathers first (`all_label`), then splits.
+
+Hover a figure to see who it is (`label`) and all the groups it belongs to, hover a group to highlight its members, and click a figure to follow it: a ring stays on it while the crowd is regrouped, so you can see where one person ends up. The left and right arrow keys switch the grouping.
+
+```{r}
+set.seed(42)
+team <- data.frame(
+  name = paste("Person", 1:60),
+  role = sample(c("Engineering", "Design", "Sales", "Support"), 60,
+                replace = TRUE, prob = c(0.4, 0.15, 0.25, 0.2)),
+  age_band = cut(sample(22:64, 60, replace = TRUE),
+                 breaks = c(20, 30, 40, 50, 65),
+                 labels = c("20s", "30s", "40s", "50 and over")),
+  site = sample(c("Office", "Remote", "Hybrid"), 60, replace = TRUE)
+)
+
+crowd_chart(
+  team,
+  groups = c(Role = "role", Age = "age_band", Site = "site"),
+  label  = "name",
+  title  = "Who is on the team?",
+  subtitle = "One figure per person: pick a grouping"
+)
+```
+
+`color_by` colours the figures by another column in every grouping, so a grouping by age also shows where each person works, and the tooltip of a group breaks it down by that column. Click a legend entry to highlight those people in every grouping. `direction = "horizontal"` lays the groups out as rows; by default (`"auto"`) a grouping with many groups uses rows.
+
+```{r}
+crowd_chart(
+  team,
+  groups   = c(Age = "age_band", Role = "role"),
+  color_by = "site",
+  colors   = c(Office = "#4269d0", Remote = "#efb118", Hybrid = "#3ca951"),
+  label    = "name",
+  all_label = NULL,
+  direction = "horizontal"
+)
+```
+
+A single colour paints the whole crowd, `sort_groups = TRUE` orders the groups from the largest, and missing values form their own group (`na_label`), drawn in grey. `autoplay` cycles through the groupings on its own, every few seconds, until the reader clicks a button.
+
+```{r}
+sw <- starwars %>%
+  mutate(
+    species = ifelse(species %in% c("Human", "Droid", "Gungan"), species, "Other"),
+    height  = cut(height, breaks = c(0, 150, 180, 200, Inf),
+                  labels = c("Under 1.5 m", "1.5 to 1.8 m", "1.8 to 2 m", "Over 2 m"))
+  )
+
+crowd_chart(
+  sw,
+  groups = c(Gender = "gender", Species = "species", Height = "height"),
+  label  = "name",
+  colors = "#6b4e9c",
+  sort_groups = TRUE,
+  na_label = "Unknown",
+  autoplay = 4,
+  title = "The characters of Star Wars"
 )
 ```
 

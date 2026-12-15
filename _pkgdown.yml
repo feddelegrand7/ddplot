@@ -130,6 +130,7 @@ reference:
   - pie_chart
   - treemap_chart
   - waffle_chart
+  - crowd_chart
   - sunburst_chart
   - mosaic_chart
   - rose_chart
