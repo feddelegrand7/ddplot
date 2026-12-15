@@ -8,9 +8,11 @@
 #' different ways. Each group stacks its figures into a column (or a row), so
 #' the groups also read as the bars of a bar chart.
 #'
-#' The figures are hand-drawn shapes in a few styles and sizes, so the crowd
-#' looks like a crowd. Each person keeps the same figure when the crowd is
-#' regrouped.
+#' The figures are neutral people (short hair, trousers) that differ by their
+#' pose (waving, hands on hips, walking...) or by what they carry or wear (a
+#' cap, headphones, a bag, a coffee cup), never by gender cues, and in their
+#' height, so the crowd looks like a crowd. Each person keeps the same figure
+#' when the crowd is regrouped.
 #'
 #' @section Interactions:
 #' \itemize{
@@ -73,8 +75,8 @@
 #'   \code{max_figure_size}), for every grouping.
 #' @param max_figure_size The largest height of a figure, in pixels, when
 #'   \code{figure_size} is not given. Defaults to \code{44}.
-#' @param vary_figures Whether to draw figures in several styles and heights
-#'   (\code{TRUE}, default) or all alike (\code{FALSE}).
+#' @param vary_figures Whether to draw figures in several poses, with several
+#'   objects and heights (\code{TRUE}, default) or all alike (\code{FALSE}).
 #' @param show_counts What to show above each group: \code{"both"} (default,
 #'   the number of people and the share), \code{"count"}, \code{"percent"}
 #'   or \code{"none"}.

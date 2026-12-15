@@ -183,7 +183,7 @@ waffle_chart(
 
 ## `crowd_chart()` {#crowd_chart}
 
-`crowd_chart()` draws one little figure per row of the data, so a table of people becomes a crowd. The buttons at the top regroup the crowd by one of several columns, and the figures walk to their new group while the counts tick up. Each group stacks its figures into a column, so the groups also read as the bars of a bar chart, but every bar is made of people. When the chart comes into view, the whole crowd gathers first (`all_label`), then splits.
+`crowd_chart()` draws one little figure per row of the data, so a table of people becomes a crowd. The figures are neutral: they differ by their pose or by what they carry or wear, never by gender cues. The buttons at the top regroup the crowd by one of several columns, and the figures walk to their new group while the counts tick up. Each group stacks its figures into a column, so the groups also read as the bars of a bar chart, but every bar is made of people. When the chart comes into view, the whole crowd gathers first (`all_label`), then splits.
 
 Hover a figure to see who it is (`label`) and all the groups it belongs to, hover a group to highlight its members, and click a figure to follow it: a ring stays on it while the crowd is regrouped, so you can see where one person ends up. The left and right arrow keys switch the grouping.
 

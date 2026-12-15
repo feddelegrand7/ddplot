@@ -42,7 +42,7 @@ const people = rowsIn.map((d, i) => ({
   label: d.label == null || d.label === "" ? null : String(d.label),
   g: groupViews.map(v => String(d[v.key])),
   colorLevel: colorBy ? String(d.color) : null,
-  variant: vary ? Math.floor(rnd(i, 1) * 5) : 0,
+  variant: vary ? rnd(i, 1) : 0,     // which figure: picked once FIGURES exists
   stretch: vary ? 0.92 + rnd(i, 2) * 0.12 : 1,
   x: 0, y: 0
 }));
@@ -112,38 +112,60 @@ function personColor(p, v) {
 }
 
 // ---------------------------------------------------------------------------
-// Figures: hand-drawn people, in a 20 x 40 box with the feet at (0, 0)
+// Figures: neutral people (short hair, trousers), in a 20 x 40 box with the
+// feet at (0, 0). They differ by pose or by what they carry or wear, never by
+// gender cues. Every piece is drawn clockwise, so overlapping pieces add up
+// under the nonzero fill rule instead of cutting holes in each other.
 // ---------------------------------------------------------------------------
 function circ(cx, cy, r) {
-  return `M${cx - r},${cy}a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0Z`;
+  return `M${cx - r},${cy}a${r},${r} 0 1,1 ${2 * r},0a${r},${r} 0 1,1 ${-2 * r},0Z`;
 }
 function rr(x, y, w, h, r) {
   r = Math.min(r, w / 2, h / 2);
   return `M${x + r},${y}h${w - 2 * r}a${r},${r} 0 0 1 ${r},${r}v${h - 2 * r}a${r},${r} 0 0 1 ${-r},${r}` +
     `h${-(w - 2 * r)}a${r},${r} 0 0 1 ${-r},${-r}v${-(h - 2 * r)}a${r},${r} 0 0 1 ${r},${-r}Z`;
 }
+// a limb through the points pts ([[x, y], ...]), r thick on each side
+function limb(pts, r) {
+  let d = "";
+  for (let k = 0; k < pts.length - 1; k++) {
+    const [x1, y1] = pts[k], [x2, y2] = pts[k + 1];
+    const len = Math.hypot(x2 - x1, y2 - y1), nx = -(y2 - y1) / len * r, ny = (x2 - x1) / len * r;
+    let q = [[x1 + nx, y1 + ny], [x2 + nx, y2 + ny], [x2 - nx, y2 - ny], [x1 - nx, y1 - ny]];
+    const area = d3.sum(q, (p, i) => p[0] * q[(i + 1) % 4][1] - q[(i + 1) % 4][0] * p[1]);
+    if (area < 0) q = q.reverse();
+    d += "M" + q.map(p => p.map(v => +v.toFixed(2)).join(",")).join("L") + "Z" + circ(x1, y1, r) + circ(x2, y2, r);
+  }
+  return d;
+}
+const FIG_BODY = circ(0, -35, 4.2) + rr(-6, -29.6, 12, 14.5, 3.2);
+const FIG_LEGS = rr(-5.3, -17, 4.7, 17, 1.6) + rr(0.6, -17, 4.7, 17, 1.6);
+const ARM_L = limb([[-7.6, -27.6], [-7.9, -17.4]], 1.3);
+const ARM_R = limb([[7.6, -27.6], [7.9, -17.4]], 1.3);
+const FIG_PLAIN = FIG_BODY + FIG_LEGS + ARM_L + ARM_R;
 const FIGURES = [
-  // trousers
-  circ(0, -35, 4.2) + rr(-6, -29.6, 12, 14.5, 3.2) + rr(-8.9, -29, 2.6, 12.6, 1.3) +
-    rr(6.3, -29, 2.6, 12.6, 1.3) + rr(-5.3, -17, 4.7, 17, 1.6) + rr(0.6, -17, 4.7, 17, 1.6),
-  // dress and ponytail
-  circ(0, -35, 4.1) + circ(4.3, -36.6, 1.9) +
-    "M-5.4,-29.6Q0,-31 5.4,-29.6L8.6,-11.2Q0,-9.8 -8.6,-11.2Z" +
-    rr(-8.6, -29, 2.4, 11.5, 1.2) + rr(6.2, -29, 2.4, 11.5, 1.2) +
-    rr(-4.3, -12, 3, 12, 1.4) + rr(1.3, -12, 3, 12, 1.4),
-  // bun, slim
-  circ(0, -34.6, 4) + circ(0, -38.7, 2) + rr(-5.3, -29.4, 10.6, 14.2, 3) +
-    rr(-7.9, -28.8, 2.3, 12.4, 1.15) + rr(5.6, -28.8, 2.3, 12.4, 1.15) +
-    rr(-4.7, -16.6, 4.2, 16.6, 1.5) + rr(0.5, -16.6, 4.2, 16.6, 1.5),
-  // cap, broad shoulders, legs apart
-  circ(0, -35, 4.2) + "M-4.6,-36A4.6,4.6 0 0 1 4.6,-36L7.6,-36L7.6,-34.7L-4.6,-34.7Z" +
-    rr(-6.9, -29.6, 13.8, 14.8, 3.6) + rr(-9.8, -29, 2.7, 12.4, 1.35) + rr(7.1, -29, 2.7, 12.4, 1.35) +
-    "M-6,-16.5L-0.8,-16.5L-1.7,0L-6.9,0Z" + "M0.8,-16.5L6,-16.5L6.9,0L1.7,0Z",
-  // bob haircut and skirt
-  rr(-4.9, -39.4, 9.8, 9.2, 4.3) + rr(-5.2, -29.6, 10.4, 11.5, 3) +
-    "M-5.2,-20L5.2,-20L7.6,-11.6L-7.6,-11.6Z" +
-    rr(-7.8, -29, 2.3, 11.8, 1.15) + rr(5.5, -29, 2.3, 11.8, 1.15) +
-    rr(-4, -12.2, 2.9, 12.2, 1.4) + rr(1.1, -12.2, 2.9, 12.2, 1.4)
+  // arms down
+  FIG_PLAIN,
+  // waving
+  FIG_BODY + FIG_LEGS + ARM_L + limb([[7.4, -27.6], [10.6, -33], [11.4, -39.2]], 1.3),
+  // hands on hips
+  FIG_BODY + FIG_LEGS + limb([[-7.4, -27.6], [-10.6, -22.4], [-6.2, -18]], 1.3) +
+    limb([[7.4, -27.6], [10.6, -22.4], [6.2, -18]], 1.3),
+  // open arms
+  FIG_BODY + FIG_LEGS + limb([[-7.4, -27.6], [-11.2, -17.6]], 1.3) + limb([[7.4, -27.6], [11.2, -17.6]], 1.3),
+  // walking
+  FIG_BODY + "M-5.8,-16.6L-0.6,-16.6L-3.4,0L-8.4,0Z" + "M0.6,-16.6L5.8,-16.6L8.4,0L3.4,0Z" +
+    limb([[-7.4, -27.6], [-10.4, -18.6]], 1.3) + limb([[7.4, -27.6], [8.6, -18]], 1.3),
+  // cap
+  FIG_PLAIN + "M-4.6,-36A4.6,4.6 0 0 1 4.6,-36L8,-36L8,-34.6L-4.6,-34.6Z",
+  // headphones
+  FIG_PLAIN + rr(-5.8, -37.2, 2.3, 4.8, 1) + rr(3.5, -37.2, 2.3, 4.8, 1) +
+    "M-5.4,-35.4A5.4,5.4 0 0 1 5.4,-35.4L4.2,-35.4A4.2,4.2 0 0 0 -4.2,-35.4Z",
+  // bag
+  FIG_PLAIN + rr(6.4, -18.8, 7.4, 6.4, 1.2) + rr(8.6, -20.4, 3, 2, 0.8),
+  // coffee cup
+  FIG_BODY + FIG_LEGS + ARM_L + limb([[7.4, -27.6], [9.6, -21.4], [6.4, -18.6]], 1.3) + rr(5.6, -21.8, 3.4, 4.2, 0.7)
+
 ];
 
 // ---------------------------------------------------------------------------
@@ -332,7 +354,7 @@ const halos = figs.append("ellipse").attr("class", "cc-halo")
   .style("display", p => follow.has(p.i) ? null : "none");
 const bodies = figs.append("g").attr("class", "cc-body");
 const paths = bodies.append("path")
-  .attr("d", p => FIGURES[p.variant])
+  .attr("d", p => FIGURES[Math.floor(p.variant * FIGURES.length)])
   .attr("transform", p => `scale(${scale},${scale * p.stretch})`);
 const tags = figs.append("text").attr("class", "cc-tag")
   .attr("y", -FH * 1.18).attr("text-anchor", "middle")
