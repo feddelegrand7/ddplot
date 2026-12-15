@@ -250,7 +250,7 @@ crowd_chart <- function(
     }
     start_index <- start - 1 + n_all
   } else if (is.character(start) && length(start) == 1 && !is.na(start)) {
-    hit <- which(group_labels == start | groups == start)
+    hit <- unname(which(group_labels == start | groups == start))
     if (!is.null(all_label) && start == all_label) {
       start_index <- 0
     } else if (length(hit)) {
